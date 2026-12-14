@@ -1,0 +1,17 @@
+Game.java questions:
+    Why are the variables private?
+        They are private so that no outside can change those values.
+    Why do the constructors not have no return type? 
+        Because we already put all the types inside of the constraints
+    Why do getters not change the variables?
+        Because the variables are private ,which means the code cant change them, and we are only telling the getters, hey bring all the naems and stuff here, we didnt make it change any of it
+    What is the diffrence between this.title and title? 
+        The diffrence, is that we are assigning a value to this.title and that value is the title.
+
+    Placeholder	| Value  supplied | Meaning                                                 |
+        %s	    |     title	      | Text, such as Minecraft                                 |   
+        %d	    |   releaseYear	  | Whole number, such as 2011                              |
+        %s	    |    publisher	  | Text, such as Mojang                                    |
+        %s	    |     genre	      | Text, such as Sandbox                                   | 
+        %.2f	|   globalSales	  | Decimal with 2 digits after the decimal, such as 300.00 |
+        %.1f	|   criticScore	  | Decimal with 1 digit after the decimal, such as 93.0    |

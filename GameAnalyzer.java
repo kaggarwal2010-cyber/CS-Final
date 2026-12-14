@@ -6,8 +6,17 @@ public class GameAnalyzer {
      * into a single 1D array of Game objects.
      */
     public GameAnalyzer() {
-        // TODO: Instantiate the games array using KaggleGameData.TITLES.length
-        // TODO: Loop through the parallel arrays and populate each index with a new Game object
+        games = new Game[KaggleGameData.TITLES.length];
+        for (int i = 0; i < games.length; i++) {    
+            games[i] = new Game(
+                KaggleGameData.TITLES[i],
+                KaggleGameData.PUBLISHERS[i],
+                KaggleGameData.GENRES[i],
+                KaggleGameData.RELEASE_YEARS[i],
+                KaggleGameData.GLOBAL_SALES_MILLIONS[i],
+                KaggleGameData.CRITIC_SCORES[i]
+            );
+}
     }
 
     /**
@@ -35,7 +44,7 @@ public class GameAnalyzer {
     public int countByGenreKeyword(String keyword) {
         int count = 0;
         for (int i = 0; i < games.length; i++) {
-            if (games[i].getGenre().indexOf(keyword) != -1) {
+            if (games[i].getGenre().toLowerCase().indexOf(keyword.toLowerCase()) != -1) {
                 count++;
             }
         }
@@ -48,31 +57,49 @@ public class GameAnalyzer {
      * Returns 0.0 if no games were released in that decade.
      */
     public double getAverageScoreByDecade(int decadeStart) {
-        int totalScore = 0; 
+        double totalScore = 0; 
 	int count = 0;
 
         for (int i = 0; i < games.length; i++) {
             int year = games[i].getReleaseYear();
-            if (year >= decadeStart && year <= decadeStart + 10) {
+            if (year >= decadeStart && year <= decadeStart + 9) {
                 totalScore += games[i].getCriticScore();
                 count++;
             }
         }
-        
+        if (count == 0) {
+            return 0.0;
+        }
 	return (double) totalScore / count;
     }
 
     // =========================================================================
     // TODO: STUDENT ANALYTICAL METHODS (Write from scratch below)
     // =========================================================================
-
+    //The next decade's first year was included, so I changed the decadeStart + 10 to decadeStart + 9 in the if statement above.
+    // Also there was the empty decade which would returnas Nan 
     /**
      * Returns a new, exact-sized Game[] of all games with globalSales >= minSales
      * AND criticScore >= minCriticScore.
      */
     public Game[] filterBlockbusters(double minSales, double minCriticScore) {
-        // TODO: Implement using a two-pass 1D array pattern (count first, then allocate & fill)
-        return new Game[0];
+        int matchCount = 0;
+        for (int i = 0; i < games.length; i++) {
+            if (games[i].getGlobalSales() >= minSales
+                    && games[i].getCriticScore() >= minCriticScore) {
+                matchCount++;
+            }
+        }
+        Game[] results = new Game[matchCount];
+        int resultIndex = 0;
+        for (int i = 0; i < games.length; i++) {
+            if (games[i].getGlobalSales() >= minSales
+                    && games[i].getCriticScore() >= minCriticScore) {
+                results[resultIndex] = games[i];
+                resultIndex++;
+            }
+        }
+        return results;
     }
 
     /**
